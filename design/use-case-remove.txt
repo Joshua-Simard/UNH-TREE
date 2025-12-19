@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+
+actor "User" as User
+
+rectangle "Remove Database"{
+    usecase "Remove Database" as UC_Rem
+    usecase "DBM Remove" as UC_DBM
+    usecase "DBObj Rem Self" as UC_self
+    
+}
+User -> UC_Rem
+UC_Rem -> UC_DBM
+UC_DBM -> UC_self
+
+
+
+
+@enduml

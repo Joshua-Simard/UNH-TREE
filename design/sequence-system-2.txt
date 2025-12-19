@@ -1,0 +1,12 @@
+@startuml
+
+actor User
+
+User -> CLI : Command: Perform Data Analysis By Metric
+User -> CLI : Input Geographic Scope
+CLI -> ImgFactory : Send scope value
+User -> CLI : Select Metric
+CLI -> ImgFactory : Select Metric
+
+ImgFactory -> CLI : Return Value
+@enduml

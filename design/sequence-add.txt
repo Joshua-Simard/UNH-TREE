@@ -1,0 +1,19 @@
+@startuml Add Database Sequence
+actor User
+participant "Interface" as cli
+participant "DBM" as DBM
+participant "DBOBJ" as dbobj
+
+activate cli
+activate DBM
+User -> cli: add(name, url)
+cli -> DBM: add(name, url)
+DBM -> DBM : _gets_url(url)
+DBM -> DBM: save()
+activate dbobj
+DBM -> dbobj: cache()
+
+deactivate cli
+deactivate dbobj
+deactivate DBM
+@enduml

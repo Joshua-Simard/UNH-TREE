@@ -1,0 +1,40 @@
+@startuml DatabaseManager Class Diagram
+class DatabaseManager {
+    -databases: dict[str, Database]
+    -home_dir: str
+
+    +__init__(home_dir: str)
+    +add(name: str, url: str): bool
+    +remove(name: str): bool
+    +cache(name: str): bool
+    +uncache(name: str): bool
+    +load(): void
+    +get(name: str): Database
+    +get_combined_df(names: list): DataFrame
+    +get_data_frame(name: str): DataFrame
+    +items(): list
+    -_url_gets_csv(url: str): bool
+}
+
+class Database {
+    -name: str
+    -url: str
+    -db_dir: str
+    -cache_dir: str
+    -db_path: str
+    -cache_path: str
+
+    +__init__(name: str, url: str, home_dir: str)
+    +cache(): bool
+    +uncache(): bool
+    +get_data_frame(): DataFrame
+    +get_url(): str
+    +get_name(): str
+    +save(): bool
+    +load(name: str, home_dir: str): Database
+}
+
+DatabaseManager --> Database: manages
+DatabaseManager --> pandas.DataFrame: returns
+Database --> pandas.DataFrame: returns
+@enduml

@@ -1,0 +1,22 @@
+@startuml Add Database Use Case
+left to right direction
+
+actor User
+
+rectangle "Add Database" {
+  usecase "Add Database" as UC1
+  usecase "Parse Arguments" as UC2
+  usecase "Validate Input" as UC3
+  usecase "Call DBM Add" as UC4
+  usecase "Call DBObj Add" as UC6
+  usecase "Confirm Success" as UC5
+}
+
+User -> UC1
+UC1 -> UC2
+UC1 -> UC3
+UC2 -> UC4
+UC4 -> UC6
+UC4 -> UC5
+
+@enduml

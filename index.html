@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNHTREE - Environmental Data Analysis Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <h1>UNHTREE</h1>
+                <p class="tagline">UNH Technical Research for Emissions and the Environment</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#documentation">Documentation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Understand Environmental Data at a Glance</h2>
+            <p>UNHTREE makes environmental analysis accessible to everyone—from technical experts to concerned citizens.</p>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About UNHTREE</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>UNHTREE is a comprehensive tool designed to collect, analyze, and visualize environmental data across towns and regions. Our mission is to make complex emissions and energy consumption data understandable and actionable for everyone.</p>
+                    <h3>The Business Case</h3>
+                    <p>The power of UNHTREE lies in its universal accessibility. Technical experts can input detailed data with precision, while everyday citizens can easily digest insights through intuitive visualizations and clear explanations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📊 Data Management</h3>
+                    <p>Add, remove, and manage environmental datasets with ease. Support for multiple data sources and formats.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🗺️ Geographic Analysis</h3>
+                    <p>Analyze data by town, region, or state. Interactive heatmaps show emissions patterns across geographic areas.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Advanced Analytics</h3>
+                    <p>Calculate statistics including mean, median, variance, and more across selected geographic regions.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎨 Multiple Visualizations</h3>
+                    <p>View data in various formats including heatmaps, graphs, and custom overlays for comprehensive understanding.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⬇️ Data Export</h3>
+                    <p>Download raw datasets in CSV format for further analysis in your preferred tools.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔧 Customizable Parameters</h3>
+                    <p>Fine-tune visualization parameters like blur intensity, resolution, and geographic bounds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="documentation" class="architecture">
+        <div class="container">
+            <h2>System Architecture</h2>
+            <div class="architecture-content">
+                <div class="arch-card">
+                    <h3>Presentation Layer</h3>
+                    <p>Command-line interface for user interaction with the system.</p>
+                </div>
+                <div class="arch-card">
+                    <h3>Application Layer</h3>
+                    <p>MapFactory and Interface controllers manage business logic and routing.</p>
+                </div>
+                <div class="arch-card">
+                    <h3>Business Logic Layer</h3>
+                    <p>DatabaseManager, heatmap generation, and bounds calculation engines.</p>
+                </div>
+                <div class="arch-card">
+                    <h3>Data Access Layer</h3>
+                    <p>CSV cache, JSON metadata, and remote data source integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap">
+        <div class="container">
+            <h2>Project Roadmap</h2>
+            <div class="roadmap-timeline">
+                <div class="milestone completed">
+                    <h3>✓ Website Acquired</h3>
+                    <p>Domain established</p>
+                </div>
+                <div class="milestone completed">
+                    <h3>✓ Data Type Determined</h3>
+                    <p>Emissions and energy consumption data</p>
+                </div>
+                <div class="milestone in-progress">
+                    <h3>⟳ GUI Development</h3>
+                    <p>Building user-friendly interface</p>
+                </div>
+                <div class="milestone">
+                    <h3>Analysis Tools</h3>
+                    <p>Advanced analytics engine</p>
+                </div>
+                <div class="milestone">
+                    <h3>Geographic Breakdown</h3>
+                    <p>Town-level analysis</p>
+                </div>
+                <div class="milestone">
+                    <h3>State Analysis</h3>
+                    <p>Statewide data insights</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="tech-stack">
+        <div class="container">
+            <h2>Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li>Python 3.x</li>
+                        <li>GeoPandas</li>
+                        <li>NumPy</li>
+                        <li>Pandas</li>
+                        <li>SciPy</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>Data & Visualization</h3>
+                    <ul>
+                        <li>Matplotlib</li>
+                        <li>Rasterio</li>
+                        <li>Shapely</li>
+                        <li>CSV/JSON</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>Geospatial</h3>
+                    <ul>
+                        <li>PyProj</li>
+                        <li>EPSG:4326 (WGS84)</li>
+                        <li>EPSG:5070 (Albers)</li>
+                        <li>Tiger/Line Data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p>Have questions about UNHTREE? We'd love to hear from you.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 UNHTREE - UNH Technical Research for Emissions and the Environment</p>
+            <p>A collaborative project for environmental data analysis and visualization</p>
+        </div>
+    </footer>
+</body>
+</html>

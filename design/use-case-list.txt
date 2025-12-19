@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+
+actor "User" as User
+
+rectangle "List All DB" {
+    usecase "List" as lst
+    rectangle "Loop over all" {
+        usecase "DBM Get" as get
+    }
+}
+
+User -> lst
+lst -> get
+@enduml

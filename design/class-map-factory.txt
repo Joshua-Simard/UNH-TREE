@@ -1,0 +1,28 @@
+@startuml MapFactory Class Diagram
+class MapFactory {
+    -df: DataFrame
+    -dbm: DatabaseManager
+    -CRS_LAT_LON: str
+    -CRS_ALBERS_EQUAL_AREA: str
+    -STATES_DATA_URL: str
+    -EXCLUDED_STATES_ABBR: list
+    -CONUS_BOUNDS_MIN_X: int
+    -CONUS_BOUNDS_MIN_Y: int
+    -CONUS_BOUNDS_MAX_X: int
+    -CONUS_BOUNDS_MAX_Y: int
+    -HEATMAP_GRID_SIZE: int
+    -bounds_gdf: GeoDataFrame
+    -sigma: int
+
+    +__init__(dbm: DatabaseManager)
+    +set_sigma(s: int)
+    +set_resolution(r: int)
+    +get_data(arg: str): data
+    +define_bounds(lat: float, lon: float, radius_km: int): GeoDataFrame
+    +gen_heatmap(frames: list)
+}
+
+MapFactory --> DatabaseManager: uses
+MapFactory --> pandas.DataFrame: creates
+MapFactory --> geopandas.GeoDataFrame: uses
+@enduml

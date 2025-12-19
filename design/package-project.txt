@@ -1,0 +1,56 @@
+@startuml Project Package Diagram
+package "project-ali-joshua" {
+    package "src" {
+        [Interface.py] as Interface
+        [MapMaker.py] as MapMaker
+        [Database.py] as Database
+        [GetLongLat.py] as GetLongLat
+    }
+
+    package "design" {
+        [Use Case Diagrams]
+        [Sequence Diagrams]
+        [Class Diagrams]
+        [Architecture Diagrams]
+    }
+
+    package "maps" {
+        [Georeferenced Images]
+        [Map Data]
+    }
+
+    package "docs" {
+        [meeting.md]
+        [project_outline.md]
+    }
+
+    Interface --> MapMaker: uses
+    Interface --> Database: uses
+    MapMaker --> Database: uses
+    MapMaker --> GetLongLat: uses
+
+    MapMaker -.-> maps: reads
+    Database -.-> maps: reads/writes
+}
+
+package "External Dependencies" {
+    [pandas]
+    [geopandas]
+    [numpy]
+    [matplotlib]
+    [scipy]
+    [shapely]
+    [rasterio]
+    [pyproj]
+}
+
+Interface -.-> pandas
+MapMaker -.-> geopandas
+MapMaker -.-> numpy
+MapMaker -.-> matplotlib
+MapMaker -.-> scipy
+MapMaker -.-> shapely
+Database -.-> pandas
+GetLongLat -.-> rasterio
+GetLongLat -.-> pyproj
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+
+actor "User" as User
+
+rectangle "Use Case Model" {
+  usecase "Perform Statistics Analysis" as UC_Stats
+  usecase "Select Dataset" as UC_Select
+  usecase "Add Dataset" as UC_Add
+  usecase "Remove Dataset" as UC_Remove
+  usecase "List Datasets" as UC_List
+  usecase "Generate Heatmap" as UC_GenHeatmap
+}
+
+' Relationships
+User --> UC_Add
+User --> UC_Remove
+User --> UC_List
+User --> UC_Select
+UC_Select --> UC_GenHeatmap
+UC_Select --> UC_Stats
+
+@enduml

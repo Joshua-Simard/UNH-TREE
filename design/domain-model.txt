@@ -1,0 +1,9 @@
+@startuml
+title Domain Model
+
+Interface "1" -- "1" DatabaseManager
+Interface "1" -- "1" MapFactory
+MapFactory "1" -- "1" DatabaseManager
+
+DatabaseManager "1" o-- "0..*" DatabaseObj
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+
+actor User
+
+User -> CLI : Command: Cache Database
+CLI -> DatabaseManager : Send name and URL
+DatabaseManager -> DatabaseManager : Get database from URL
+DatabaseManager -> DatabaseOBJ : Initiate DatabaseOBJ
+DatabaseManager -> DatabaseOBJ : Store database info
+@enduml

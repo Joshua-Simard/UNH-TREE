@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+
+actor "User" as User
+
+rectangle "Set Bounds" {
+    usecase "Bounds" as b
+    usecase "MF Bounds" as bb
+    }
+
+User -> b
+b -> bb
+@enduml
+

@@ -1,0 +1,19 @@
+@startuml MapFactory Sequence Diagram
+participant "User" as user
+participant "MapFactory" as mf
+participant "DatabaseManager" as dbm
+participant "Visualization" as viz
+
+user -> mf: gen_heatmap(frames)
+mf -> dbm: get_combined_df(frames)
+dbm --> mf: DataFrame
+
+mf -> mf: Convert to geographic coordinates
+mf -> mf: Load and filter state boundaries
+mf -> mf: Apply geographic bounds
+mf -> mf: Create 2D histogram
+mf -> mf: Apply Gaussian blur
+
+mf -> viz: Render heatmap with colorbar
+viz --> user: Display heatmap
+@enduml

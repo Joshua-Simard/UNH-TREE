@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+
+actor "User" as User
+
+rectangle "Unselect Database"{
+    usecase "Unselect" as sel
+    
+}
+User -> sel
+
+
+
+
+@enduml

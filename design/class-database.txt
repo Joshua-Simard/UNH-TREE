@@ -1,0 +1,32 @@
+@startuml
+class DatabaseManager {
+  Databases : dict
+   add()
+   remote()
+   cache()
+   uncache()
+   load()
+   get()
+   get_data_frame()
+   items()
+   __iter__()
+}
+
+class Database {
+   name : string
+   url : string
+   db_path : string
+   cache_path : string
+    recache()
+    uncache()
+    get_data_frame()
+    get_url()
+    get_name()
+    save()
+    delete_save()
+    rename()
+    load()
+}
+
+DatabaseManager o-- Database
+@enduml

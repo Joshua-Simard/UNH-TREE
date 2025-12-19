@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+
+actor "User" as User
+
+rectangle "Generate Heatmap" {
+    usecase "Gen Command" as gen
+    usecase "MF Generate" as mfgen
+    usecase "showplt" as show
+}
+
+User -> gen
+gen -> mfgen
+mfgen -> show
+@enduml
+

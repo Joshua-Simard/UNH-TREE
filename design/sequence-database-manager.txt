@@ -1,0 +1,27 @@
+@startuml DatabaseManager Sequence Diagram
+participant "User" as user
+participant "DatabaseManager" as dbm
+participant "Database" as db
+participant "File System" as fs
+
+user -> dbm: add(name, url)
+dbm -> dbm: validate URL is CSV
+dbm -> db: create Database(name, url)
+db -> fs: save JSON metadata
+dbm -> db: cache()
+db -> fs: download CSV file
+user <- dbm: return status
+
+user -> dbm: get_combined_df(names)
+dbm -> db: get_data_frame()
+db -> fs: read CSV file
+db --> dbm: DataFrame
+dbm -> dbm: concatenate DataFrames
+user <- dbm: combined DataFrame
+
+user -> dbm: remove(name)
+dbm -> db: uncache()
+db -> fs: delete CSV file
+dbm -> fs: delete JSON metadata
+user <- dbm: return status
+@enduml

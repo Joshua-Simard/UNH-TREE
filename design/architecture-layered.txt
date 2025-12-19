@@ -1,0 +1,55 @@
+@startuml Project Layered Architecture
+!define LAYER_HEIGHT 60
+
+package "Presentation Layer" {
+    [CommandLine Interface] as CLI
+}
+
+package "Application Layer" {
+    [MapFactory] as MF
+    [Interface Controller] as IC
+}
+
+package "Business Logic Layer" {
+    [DatabaseManager] as DBM
+    [Database] as DB
+    [Heatmap Generator] as HG
+    [Bounds Calculator] as BC
+}
+
+package "Data Access Layer" {
+    [CSV Cache] as CSV
+    [JSON Metadata] as JSON
+    [Remote URLs] as URL
+}
+
+package "External Libraries" {
+    [GeoPandas] as GP
+    [NumPy] as NP
+    [Matplotlib] as PLT
+    [Pandas] as PD
+}
+
+CLI --> IC
+CLI --> MF
+
+IC --> DBM
+IC --> MF
+
+MF --> DBM
+MF --> HG
+MF --> BC
+
+DBM --> DB
+DB --> CSV
+DB --> JSON
+DB --> URL
+
+HG --> GP
+HG --> NP
+HG --> PLT
+HG --> PD
+
+BC --> GP
+BC --> PD
+@enduml

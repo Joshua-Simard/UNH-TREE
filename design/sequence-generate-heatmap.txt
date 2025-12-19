@@ -1,0 +1,24 @@
+@startuml Generate Heatmap Sequence Diagram
+actor User
+participant "Interface" as cli
+participant "MapFactory" as mf
+participant "DBM" as dbm
+participant "MatPlot" as plt
+
+activate cli
+activate dbm
+activate mf
+User -> cli: gen
+cli -> mf: gen_heatmap(selected)
+mf -> dbm: get_combined_df(selected)
+dbm -> mf: dataframe
+activate plt
+mf -> plt: heatmap2d
+plt -> plt: show
+
+deactivate plt
+
+deactivate cli
+deactivate mf
+deactivate dbm
+@enduml
